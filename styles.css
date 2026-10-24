@@ -1,0 +1,734 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+/* ==========================================================================
+   SWISS / INTERNATIONAL TYPOGRAPHIC (TECHNICAL-BRUTALIST MONOSPACE) THEME
+   SPACING, COMPACT RESULTS LIST, AND PROGRESSIVE DISCLOSURE ARCHITECTURE
+   ========================================================================== */
+
+:root {
+  /* Color Tokens */
+  --bg-primary: #EDEDEA;           /* Warm off-white */
+  --bg-secondary: #E2E2DE;         /* Secondary surface / Hover */
+  --ink-primary: #111111;          /* Jet black ink / text / borders */
+  --accent-red: #D93A1F;           /* Signal red */
+  --muted-text: #555555;           /* Neutral muted */
+  --text-on-accent: #FFFFFF;       /* Crisp white */
+  --border-hairline: #111111;      /* 1px solid near-black border */
+
+  /* Spacing Scale */
+  --space-1: 0.5rem;   /* 8px  – tightest (label-to-input) */
+  --space-2: 0.75rem;  /* 12px – small gaps */
+  --space-3: 1rem;     /* 16px – column gaps, tab-bar padding */
+  --space-4: 1.5rem;   /* 24px – inter-section gaps */
+  --space-5: 2.5rem;   /* 40px – frame padding */
+
+  /* Typography */
+  --font-mono: 'JetBrains Mono', 'Space Mono', 'SF Mono', Menlo, Consolas, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   GLOBAL RESET & FULL-BLEED ARCHITECTURE WITH GENEROUS INNER PADDING
+   -------------------------------------------------------------------------- */
+
+html, body, [class*="css"] {
+  font-family: var(--font-mono) !important;
+  color: var(--ink-primary) !important;
+  background-color: var(--bg-primary) !important;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+/* Hide Streamlit default chrome */
+header[data-testid="stHeader"] {
+  display: none !important;
+}
+
+footer {
+  display: none !important;
+}
+
+#MainMenu {
+  display: none !important;
+}
+
+/* Override .block-container for var(--space-5) padding on all sides */
+.stApp {
+  background-color: var(--bg-primary) !important;
+  font-family: var(--font-mono) !important;
+}
+
+.stMainBlockContainer,
+.block-container,
+div[data-testid="stMainBlockContainer"] {
+  padding-top: var(--space-4) !important;
+  padding-bottom: 5rem !important;
+  padding-left: var(--space-5) !important;
+  padding-right: var(--space-5) !important;
+  max-width: 100% !important;
+}
+
+/* --------------------------------------------------------------------------
+   TOP NAVIGATION BAR (SWISS GRID HEADER)
+   -------------------------------------------------------------------------- */
+
+.swiss-top-nav {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: 2rem;
+  font-family: var(--font-mono);
+  box-sizing: border-box;
+}
+
+.swiss-top-nav .brand-wordmark {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+.swiss-top-nav .brand-wordmark .dot {
+  color: var(--accent-red);
+}
+
+.swiss-input-label {
+  font-family: var(--font-mono) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
+  color: var(--muted-text) !important;
+  margin-bottom: var(--space-1) !important;
+  display: block !important;
+}
+
+/* --------------------------------------------------------------------------
+   HERO / BANNER TYPOGRAPHY & CONTROL PLANE
+   -------------------------------------------------------------------------- */
+
+.swiss-eyebrow {
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.18em !important;
+  color: var(--accent-red) !important;
+  margin-bottom: var(--space-2) !important; /* eyebrow → H2 = 0.75rem */
+  display: block;
+}
+
+.swiss-hero-title {
+  font-size: clamp(2.6rem, 4.5vw, 4.5rem) !important;
+  font-weight: 700 !important;
+  line-height: 0.95 !important;
+  letter-spacing: -0.04em !important;
+  color: var(--ink-primary) !important;
+  margin: 0 0 var(--space-4) 0 !important;
+}
+
+.swiss-hero-subtitle {
+  font-size: 0.95rem !important;
+  line-height: 1.75 !important;
+  color: var(--ink-primary) !important;
+  max-width: 650px !important;
+  margin-bottom: 2rem !important;
+}
+
+.swiss-side-panel {
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-primary);
+  font-family: var(--font-mono);
+  margin-bottom: var(--space-5);
+}
+
+.swiss-side-header {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-2) 1.25rem;
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted-text);
+  font-weight: 600;
+}
+
+.swiss-panel-row {
+  display: flex;
+  align-items: center;
+  padding: 1.15rem 1.25rem;
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+
+.swiss-panel-row:last-child {
+  border-bottom: none;
+}
+
+.swiss-panel-row.active {
+  background-color: var(--accent-red) !important;
+  color: var(--text-on-accent) !important;
+}
+
+.swiss-panel-row .row-num {
+  font-size: 0.85rem;
+  font-weight: 700;
+  width: 2.5rem;
+  opacity: 0.8;
+}
+
+.swiss-panel-row .row-content {
+  flex: 1;
+}
+
+.swiss-panel-row .row-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.swiss-panel-row .row-sub {
+  font-size: 0.72rem;
+  opacity: 0.8;
+  margin-top: 0.2rem;
+}
+
+.swiss-panel-row.active .row-sub {
+  color: var(--text-on-accent);
+  opacity: 0.95;
+}
+
+.swiss-side-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-2) 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted-text);
+}
+
+/* --------------------------------------------------------------------------
+   TABS STYLING
+   Tab bar gets padding-bottom var(--space-3), and the gap from the tab bar
+   to the first eyebrow inside the panel is var(--space-4).
+   -------------------------------------------------------------------------- */
+
+[data-testid="stTabs"] {
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 0px !important;
+  background-color: var(--bg-primary) !important;
+  margin-top: 2rem !important;
+  margin-bottom: 3rem !important;
+}
+
+[data-testid="stTabs"] [data-baseweb="tab-list"] {
+  border-bottom: 1px solid var(--border-hairline) !important;
+  background-color: var(--bg-secondary) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0px !important;
+}
+
+/* Kill any residual left margin/padding on the first tab */
+[data-testid="stTabs"] [data-baseweb="tab-list"] > div:first-child,
+[data-testid="stTabs"] button[role="tab"]:first-of-type {
+  margin-left: 0 !important;
+  padding-left: 1.5rem !important;
+}
+
+[data-testid="stTabs"] button[role="tab"] {
+  border-radius: 0px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important; /* Normal weight for inactive tabs */
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
+  color: var(--muted-text) !important;
+  padding: var(--space-3) 2rem !important;
+  border: none !important;
+  border-right: 1px solid var(--border-hairline) !important;
+  background-color: transparent !important;
+}
+
+[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+  color: var(--ink-primary) !important;
+  font-weight: 800 !important; /* Bold active tab */
+  background-color: var(--bg-primary) !important; /* Matches main content bg */
+  border-bottom: 3px solid var(--accent-red) !important;
+}
+
+/* Tab panel: generous var(--space-5) inner padding on all sides */
+[data-testid="stTabs"] [data-baseweb="tab-panel"] {
+  padding: var(--space-5) !important;
+}
+
+/* --------------------------------------------------------------------------
+   SPACING & TYPOGRAPHY HIERARCHY
+   -------------------------------------------------------------------------- */
+
+/* Section Gap — used as a spacer div between major blocks */
+.swiss-section-gap {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+/* Section Header (H2) — eyebrow-to-H2 gap is 0.25rem, H2-to-helper is 0.5rem */
+.swiss-section-h2 {
+  font-size: 1.75rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  margin: 0.25rem 0 var(--space-1) 0 !important; /* H2 → helper = 0.5rem */
+  line-height: 1.1 !important;
+}
+
+/* Helper text below H2 — gap to the search group below = var(--space-4) */
+.swiss-section-helper {
+  font-size: 0.88rem !important;
+  color: var(--muted-text) !important;
+  margin-bottom: var(--space-4) !important; /* helper → search group = 1.5rem */
+  line-height: 1.5 !important;
+}
+
+/* Meta Count Label (e.g. "5 OF 50 RESULTS") */
+.swiss-meta-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted-text);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   COMPACT RESULTS LIST (HAIRLINE ROWS, FIXED HEIGHT, HOVER & SELECTION)
+   -------------------------------------------------------------------------- */
+
+/* Fixed-height scrollable container border styling */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(div[data-testid="stRadio"]) {
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 0px !important;
+  background-color: var(--bg-primary) !important;
+}
+
+/* Radio Group List Item Styling */
+div[data-testid="stRadio"] div[role="radiogroup"] {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0px !important;
+  width: 100% !important;
+}
+
+div[data-testid="stRadio"] label[data-baseweb="radio"] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin: 0 !important;
+  padding: 0.85rem 1.25rem !important;
+  border-bottom: 1px solid var(--border-hairline) !important;
+  border-radius: 0px !important;
+  cursor: pointer !important;
+  background-color: var(--bg-primary) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.85rem !important;
+  line-height: 1.4 !important;
+  transition: background-color 0.1s ease !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+div[data-testid="stRadio"] label[data-baseweb="radio"]:last-child {
+  border-bottom: none !important;
+}
+
+/* Row Hover State */
+div[data-testid="stRadio"] label[data-baseweb="radio"]:hover {
+  background-color: var(--bg-secondary) !important;
+}
+
+/* Hide Radio Dot / Circle for clean table row aesthetic */
+div[data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child {
+  display: none !important;
+}
+
+/* Selected Row: Solid Red Fill or Solid Red Left Border with White Text */
+div[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) {
+  background-color: var(--accent-red) !important;
+  color: var(--text-on-accent) !important;
+  border-left: 4px solid var(--ink-primary) !important;
+}
+
+div[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) * {
+  color: var(--text-on-accent) !important;
+}
+
+/* Empty & Idle State Boxes */
+.swiss-state-box {
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-secondary);
+  padding: 2rem;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  font-weight: 600;
+  margin: var(--space-3) 0;
+}
+
+/* --------------------------------------------------------------------------
+   SELECTED-PAPER CARD
+   Inner padding: var(--space-4) all around (1.5rem)
+   1px #111 border. Specific internal label/title/meta/author gaps.
+   -------------------------------------------------------------------------- */
+
+.swiss-selected-card {
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-primary);
+  padding: var(--space-4) !important; /* 1.5rem inner padding */
+  margin-top: var(--space-4) !important;
+  margin-bottom: var(--space-4) !important;
+  font-family: var(--font-mono);
+}
+
+.swiss-selected-card .selected-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent-red);
+  margin-bottom: var(--space-1); /* 0.5rem */
+}
+
+.swiss-selected-card .selected-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink-primary);
+  margin: 0.25rem 0 var(--space-2) 0; /* 0.75rem bottom */
+}
+
+.swiss-selected-card .selected-meta-line {
+  font-size: 0.82rem;
+  color: var(--ink-primary);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.swiss-selected-card .selected-authors-line {
+  font-size: 0.82rem;
+  color: var(--muted-text);
+  font-style: normal;
+  margin-top: 0.35rem;
+}
+
+/* --------------------------------------------------------------------------
+   STREAMLIT CORE WIDGETS OVERRIDES
+   -------------------------------------------------------------------------- */
+
+/* Buttons */
+.stButton > button,
+button[data-testid="baseButton-secondary"],
+button[data-testid="baseButton-primary"] {
+  background-color: var(--accent-red) !important;
+  color: var(--text-on-accent) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  font-family: var(--font-mono) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+  font-weight: 700 !important;
+  font-size: 0.85rem !important;
+  padding: 0.85rem 1.75rem !important;
+  transition: background-color 0.12s ease, color 0.12s ease !important;
+}
+
+.stButton > button:hover,
+button[data-testid="baseButton-secondary"]:hover,
+button[data-testid="baseButton-primary"]:hover {
+  background-color: var(--ink-primary) !important;
+  color: var(--text-on-accent) !important;
+  border-color: var(--ink-primary) !important;
+}
+
+/* Show more button (Secondary outline) */
+button[key="show_more_btn"] {
+  background-color: transparent !important;
+  color: var(--ink-primary) !important;
+  border: 1px solid var(--border-hairline) !important;
+  width: 100% !important;
+  margin-top: var(--space-1) !important;
+}
+
+button[key="show_more_btn"]:hover {
+  background-color: var(--bg-secondary) !important;
+  color: var(--ink-primary) !important;
+}
+
+/* Inputs & Selects — label-to-input gap: var(--space-1), widget bottom margin: var(--space-2) */
+div[data-testid="stTextInput"],
+div[data-testid="stSelectbox"] {
+  margin-bottom: var(--space-2) !important; /* 0.75rem between stacked widgets */
+}
+
+div[data-testid="stTextArea"] {
+  margin-bottom: var(--space-3) !important;
+}
+
+div[data-testid="stTextInput"] label,
+div[data-testid="stSelectbox"] label,
+div[data-testid="stTextArea"] label {
+  font-family: var(--font-mono) !important;
+  font-size: 0.72rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
+  color: var(--muted-text) !important;
+  margin-bottom: var(--space-1) !important; /* label → input = 0.5rem */
+  font-weight: 700 !important;
+}
+
+div[data-testid="stTextInput"] input {
+  background-color: var(--bg-primary) !important;
+  color: var(--ink-primary) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.92rem !important;
+  padding: 0.65rem 0.85rem !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  box-sizing: border-box !important;
+}
+
+div[data-testid="stTextArea"] textarea {
+  background-color: var(--bg-primary) !important;
+  color: var(--ink-primary) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.92rem !important;
+  padding: 0.8rem var(--space-3) !important;
+}
+
+div[data-testid="stTextInput"] input:focus,
+div[data-testid="stTextArea"] textarea:focus {
+  border-color: var(--accent-red) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Selectboxes matching input height */
+[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+  background-color: var(--bg-primary) !important;
+  color: var(--ink-primary) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.88rem !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0 var(--space-1) !important;
+  box-sizing: border-box !important;
+}
+
+[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within {
+  border-color: var(--accent-red) !important;
+}
+
+/* Popover / Options List (Square corners, 1px border, hover, selected state) */
+div[data-baseweb="popover"],
+ul[role="listbox"],
+li[role="option"] {
+  border-radius: 0px !important;
+  font-family: var(--font-mono) !important;
+  background-color: var(--bg-primary) !important;
+  color: var(--ink-primary) !important;
+}
+
+ul[role="listbox"] {
+  border: 1px solid var(--border-hairline) !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+li[role="option"] {
+  padding: var(--space-2) var(--space-3) !important;
+  font-size: 0.85rem !important;
+  border-bottom: 1px solid var(--border-hairline) !important;
+}
+
+li[role="option"]:last-child {
+  border-bottom: none !important;
+}
+
+li[role="option"]:hover {
+  background-color: var(--bg-secondary) !important;
+  color: var(--ink-primary) !important;
+}
+
+li[role="option"][aria-selected="true"] {
+  background-color: var(--accent-red) !important;
+  color: var(--text-on-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   EXPANDERS — Matched to card left/right edges.
+   Header padding: var(--space-3) var(--space-4)
+   Body padding: var(--space-4)
+   Stacked with var(--space-2) gap between expanders.
+   -------------------------------------------------------------------------- */
+
+[data-testid="stExpander"] {
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 0px !important;
+  background-color: var(--bg-primary) !important;
+  box-shadow: none !important;
+  margin-top: 0 !important;
+  margin-bottom: var(--space-2) !important; /* 0.75rem gap between stacked expanders */
+}
+
+[data-testid="stExpander"] summary {
+  border-radius: 0px !important;
+  font-family: var(--font-mono) !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  color: var(--ink-primary) !important;
+  padding: var(--space-3) var(--space-4) !important; /* 1rem top/bottom, 1.5rem left/right */
+}
+
+[data-testid="stExpander"] summary:hover {
+  color: var(--accent-red) !important;
+}
+
+[data-testid="stExpander"] div[data-testid="stExpanderDetails"] {
+  border-top: 1px solid var(--border-hairline) !important;
+  padding: var(--space-4) !important; /* 1.5rem all around */
+  background-color: var(--bg-secondary) !important;
+  font-size: 0.9rem !important;
+  line-height: 1.7 !important;
+}
+
+/* Sliders */
+[data-testid="stSlider"] div[data-baseweb="slider"] {
+  font-family: var(--font-mono) !important;
+}
+
+[data-testid="stSlider"] div[role="slider"] {
+  border-radius: 0px !important;
+  background-color: var(--accent-red) !important;
+  border: 1px solid var(--border-hairline) !important;
+  box-shadow: none !important;
+  width: 14px !important;
+  height: 14px !important;
+}
+
+/* --------------------------------------------------------------------------
+   SIDEBAR
+   Inner padding: var(--space-4).
+   var(--space-4) between groups.
+   Full-width reload button with var(--space-3) padding.
+   Fix "Trained On" date/time wrapping.
+   -------------------------------------------------------------------------- */
+
+[data-testid="stSidebar"] {
+  background-color: var(--bg-secondary) !important;
+  border-right: 1px solid var(--border-hairline) !important;
+  font-family: var(--font-mono) !important;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+  padding: var(--space-4) !important;
+}
+
+[data-testid="stSidebar"] hr {
+  border-color: var(--border-hairline) !important;
+  margin: var(--space-4) 0 !important;
+}
+
+/* Full-width sidebar button */
+[data-testid="stSidebar"] .stButton > button {
+  width: 100% !important;
+  padding: var(--space-3) !important;
+}
+
+/* Prevent Trained On date/time from wrapping mid-value */
+[data-testid="stSidebar"] code {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  font-size: 0.78rem !important;
+}
+
+/* Alerts / Warnings / Info */
+[data-testid="stAlert"] {
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 0px !important;
+  background-color: var(--bg-secondary) !important;
+  color: var(--ink-primary) !important;
+  box-shadow: none !important;
+  font-family: var(--font-mono) !important;
+  padding: var(--space-4) !important;
+}
+
+/* Hairlines */
+hr {
+  border: none !important;
+  border-top: 1px solid var(--border-hairline) !important;
+  margin: var(--space-4) 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   INTER-SECTION GAP NORMALIZATION
+   Ensure consistent var(--space-4) between major blocks inside tab panels.
+   Target Streamlit's auto-generated vertical-block wrappers.
+   -------------------------------------------------------------------------- */
+
+/* Normalize the vertical gap between all direct children inside tab panels */
+[data-testid="stTabs"] [data-baseweb="tab-panel"] > div > div > div[data-testid="stVerticalBlockBorderWrapper"] {
+  margin-bottom: 0 !important;
+}
+
+/* Column gap inside st.columns rows */
+[data-testid="stTabs"] [data-baseweb="tab-panel"] div[data-testid="stHorizontalBlock"] {
+  gap: var(--space-3) !important; /* 1rem gap between columns */
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE NARROW VIEWPORT (STACK SEARCH ROW UNDER 700PX)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 700px) {
+  .stMainBlockContainer,
+  .block-container,
+  div[data-testid="stMainBlockContainer"] {
+    padding-left: var(--space-4) !important;
+    padding-right: var(--space-4) !important;
+  }
+
+  [data-testid="stTabs"] [data-baseweb="tab-panel"] {
+    padding: var(--space-4) !important;
+  }
+
+  div[data-testid="column"] {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+    min-width: 100% !important;
+  }
+
+  .swiss-top-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+}
