@@ -1,279 +1,81 @@
-# An ML-Based Research Paper Recommendation System Using K-Nearest Neighbors
+# Research Paper Recommender
 
-## 1. Project Overview
+A content-based research discovery tool that finds papers with similar titles and abstracts. Search the paper index by keyword, title, abstract, or author, or enter a topic or abstract directly. The app ranks results using TF-IDF text vectors and a selectable distance metric.
 
-The **Research Paper Recommendation System** is a content-based
-recommendation system that helps users discover research papers similar
-to a paper they are interested in. As the number of research
-publications grows, manually finding relevant literature can take
-considerable time. This project uses the text in each paper's **title**
-and **abstract** to identify papers with similar content.
+## Features
 
-The system converts text into numerical features using **Term
-Frequency--Inverse Document Frequency (TF-IDF)** and uses the
-**K-Nearest Neighbors (KNN)** algorithm to retrieve the closest papers.
-Cosine distance is used for the main recommendation model, and other
-distance metrics can be compared experimentally.
+- Search indexed papers by keyword, title, abstract, or author.
+- Select a paper to view its publication details and abstract.
+- Recommend similar papers from a selected paper or custom text query.
+- Choose the number of recommendations and compare cosine, Euclidean, and Manhattan distances.
+- View similarity scores, authors, venue, year, citation count, and abstract when those fields are available.
 
-### Problem Statement
+## Requirements
 
-Keyword searches may miss useful papers when related ideas are described
-using different words. The goal of this project is to provide a simple
-way to find papers whose titles and abstracts have similar textual
-content.
+- Python 3.9 or newer
+- A CSV dataset containing at least `title` and `abstract` columns
+- Dependencies listed in `requirements.txt`
 
-### Objectives
+Install the dependencies from the project directory:
 
--   Load and inspect a dataset of research papers.
--   Combine each paper's title and abstract into one text field.
--   Convert the text into numerical feature vectors using TF-IDF.
--   Apply KNN to find the most similar papers.
--   Return the top-*k* recommendations for a selected paper.
--   Compare distance metrics such as cosine, Euclidean, and Manhattan
-    distance where supported by the implementation.
-
-## 2. Dataset
-
-The input file is `research_papers_dataset.csv`. The dataset used in the
-current implementation contains these attributes:
-
-  Attribute    Description
-  ------------ -------------------------------------------------------
-  `title`      Title of the research paper
-  `abstract`   Summary of the paper's purpose, methods, and findings
-
-The current CSV does **not** contain category or relevance labels.
-Therefore, the implemented system ranks papers by textual similarity; it
-does not yet establish whether a recommendation is objectively relevant
-using labelled ground truth.
-
-Place the CSV in the same directory as the Jupyter Notebook.
-
-## 3. Technologies Used
-
--   **Python** --- implementation language
--   **Pandas** --- loading and inspecting the CSV dataset
--   **Scikit-learn** --- TF-IDF vectorization, KNN, and distance
-    calculations
--   **Jupyter Notebook** --- running the implementation interactively
-
-## 4. Implementation
-
-### Step 1: Load and inspect the dataset
-
-The CSV is loaded into a Pandas DataFrame. Inspecting its first rows,
-shape, and column names helps verify that the dataset was read
-correctly.
-
-``` python
-import pandas as pd
-
-df = pd.read_csv("research_papers_dataset.csv")
-
-print(df.head())
-print("Dataset shape:", df.shape)
-print(df.columns)
+```bash
+python -m pip install -r requirements.txt
 ```
 
-### Step 2: Combine the title and abstract
+## Prepare the dataset and train
 
-The title and abstract are joined into a single text field so that both
-contribute to the recommendation.
+By default, the training script looks for `dblp-v10.csv` in the project directory and loads up to 50,000 rows. If that file is absent and `research_papers_dataset.csv` exists, it uses the latter and loads all its rows.
 
-``` python
-from sklearn.feature_extraction.text import TfidfVectorizer
-
-df["text"] = df["title"] + " " + df["abstract"]
-
-vectorizer = TfidfVectorizer(stop_words="english")
-X = vectorizer.fit_transform(df["text"])
-
-print("TF-IDF matrix shape:", X.shape)
+```bash
+python train.py
 ```
 
-`TfidfVectorizer` converts the text into a sparse numerical matrix.
-Common English stop words are removed, and words that are more
-informative within the dataset receive more weight than words that occur
-in many documents.
+To use a different dataset or adjust training options:
 
-### Step 3: Train the KNN model
-
-KNN finds the nearest paper vectors in the TF-IDF feature space. In this
-project, cosine distance is used for the main recommendation model.
-
-``` python
-from sklearn.neighbors import NearestNeighbors
-
-knn = NearestNeighbors(n_neighbors=6, metric="cosine")
-knn.fit(X)
-
-print("KNN model trained successfully!")
+```bash
+python train.py --data path/to/papers.csv --nrows 50000 --max-features 25000 --min-citations 0 --output-dir models
 ```
 
-The model is fitted to the paper vectors. KNN does not require a
-conventional iterative training process; it stores the vectors and
-searches for the nearest neighbours when queried.
+The input data must include `title` and `abstract`. Other recognized fields such as `authors`, `venue`, `year`, and `n_citation` are loaded when present. Training removes rows with empty titles or abstracts and drops duplicate title/abstract pairs.
 
-### Step 4: Generate recommendations
+The model and cleaned paper index are saved to `models/` by default:
 
-The following function retrieves the nearest papers for a selected
-dataset row. The selected paper itself is skipped, and the next five
-papers are printed as recommendations.
+- `papers.parquet` or `papers.csv`
+- `tfidf_matrix.npz`
+- `vectorizer.joblib`
+- `knn_model.joblib`
+- `metadata.json`
 
-``` python
-def recommend_papers(paper_index, k=5):
-    distances, indices = knn.kneighbors(X[paper_index])
+The `models/` directory is generated by training and is not included in the repository. Run training again whenever you change the source dataset.
 
-    print("Input paper:")
-    print(df.iloc[paper_index]["title"])
-    print("\\nRecommended Papers:\\n")
+## Start the app
 
-    count = 0
+After training completes, launch Streamlit:
 
-    for i in range(1, len(indices[0])):
-        index = indices[0][i]
-
-        print("Title:", df.iloc[index]["title"])
-        print("Similarity:", round(1 - distances[0][i], 3))
-        print()
-
-        count += 1
-
-        if count == k:
-            break
+```bash
+streamlit run app.py
 ```
 
-Test the function with the first paper in the dataset:
+Open the local URL printed by Streamlit. Use **Search & Select Paper** to find a paper in the index, or **Query Custom Topic / Abstract** to search with free text. Configure the result count and distance metric in the sidebar.
 
-``` python
-recommend_papers(0, 5)
-```
+## How recommendations work
 
-The `paper_index` identifies the paper used as the query, and `k` is the
-requested number of recommendations. With cosine distance, similarity is
-calculated as `1 - distance`; higher values indicate more similar text
-vectors.
+Training combines each paper's title and abstract, then converts the text into a sparse TF-IDF matrix. The vectorizer removes English stop words, limits the vocabulary to the configured maximum feature count, and uses sublinear term frequency. The app calculates distances between a selected paper or transformed text query and the indexed paper vectors, then returns the closest results. For a selected paper, the paper itself is excluded.
 
-### Step 5: Compare distance metrics
+For cosine distance, the displayed similarity is `1 - distance`. For Euclidean and Manhattan distances, the app displays `1 / (1 + distance)` as a normalized score for easier comparison. These scores describe textual similarity; they are not calibrated probabilities or measures of research quality.
 
-Distance metrics can change how neighbours are ranked. The project
-explores cosine, Euclidean, and Manhattan distance using the TF-IDF
-vectors.
+## Limitations
 
-``` python
-from sklearn.metrics import pairwise_distances
+- Recommendations are based on word overlap in titles and abstracts, not semantic embeddings or citation networks.
+- The system does not use user history, ratings, or relevance labels.
+- A high similarity score does not establish that a paper is objectively relevant.
+- Some optional publication details may be absent if the dataset does not provide those columns.
+- Distance metrics can produce different rankings; cosine is the metric used to fit the saved KNN model, while the app calculates the selected metric for each query.
 
-def compare_metrics(paper_index, metric, k=5):
-    distances = pairwise_distances(
-        X[paper_index],
-        X,
-        metric=metric
-    )[0]
+## Project files
 
-    distances[paper_index] = float("inf")
-    indices = distances.argsort()[:k]
-
-    print("\\nMetric:", metric)
-
-    for index in indices:
-        print(df.iloc[index]["title"])
-        print("Distance:", round(distances[index], 3))
-        print()
-
-compare_metrics(0, "cosine", 5)
-compare_metrics(0, "euclidean", 5)
-compare_metrics(0, "manhattan", 5)
-```
-
-**Implementation note:** Some scikit-learn versions or sparse-matrix
-combinations may not support Manhattan distance directly for sparse
-TF-IDF data. If that call raises an error, use a supported dense
-representation only for a small dataset, or adjust the
-distance-comparison implementation. Dense conversion can require
-substantial memory for large datasets.
-
-## 5. How the System Works
-
-The overall workflow is:
-
-**CSV dataset → Combine title and abstract → TF-IDF vectorization → KNN
-model → Find nearest papers → Display top-*k* recommendations**
-
-1.  The dataset provides each paper's title and abstract.
-2.  The text fields are combined into one document per paper.
-3.  TF-IDF converts the documents into numerical vectors.
-4.  KNN searches for papers with the smallest distance from the selected
-    paper.
-5.  The selected paper is excluded from the results.
-6.  The titles of the nearest papers and their similarity/distance
-    values are displayed.
-
-## 6. How to Run the Project
-
-1.  Install Python and Jupyter Notebook, or use an existing Python
-    environment.
-
-2.  Install the required libraries:
-
-    ``` bash
-    pip install pandas scikit-learn notebook
-    ```
-
-3.  Place `research_papers_dataset.csv` and `Recommender-System.ipynb`
-    in the same directory.
-
-4.  Open the notebook:
-
-    ``` bash
-    jupyter notebook
-    ```
-
-5.  Run the cells in order, from dataset loading through recommendation
-    and metric comparison.
-
-6.  Call `recommend_papers(paper_index, k)` with a valid row index to
-    try a different query paper.
-
-## 7. Current Scope and Limitations
-
--   **Content-based:** recommendations depend on the text in the title
-    and abstract. User history, ratings, citations, and author networks
-    are not used.
--   **Textual similarity is not the same as semantic understanding:**
-    TF-IDF represents word importance and overlap. Papers that discuss
-    the same idea using very different terminology may not always rank
-    highly.
--   **No category labels in the current CSV:** category-based relevance
-    evaluation is not currently available.
--   **Evaluation metrics need ground truth:** Precision@K, Recall@K,
-    F1-score, and Mean Reciprocal Rank require a defined set of relevant
-    papers for each query. They should not be reported as measured
-    results unless such relevance labels or a justified relevance
-    criterion are added.
--   **Distance metric comparison:** the three metrics may behave
-    differently on high-dimensional sparse text vectors, and support
-    depends on the implementation and library version.
-
-## 8. Future Enhancements
-
--   Add paper categories, citation links, or manually labelled
-    relevant-paper pairs to support quantitative evaluation.
--   Evaluate recommendations using a held-out set of query papers and
-    appropriate relevance labels.
--   Build a simple web interface using Streamlit so users can select a
-    paper and view recommendations.
--   Add filtering by research topic, author, or publication year if
-    those attributes become available.
--   Explore semantic text embeddings for cases where papers use
-    different words to express related ideas.
-
-## 9. Conclusion
-
-This project demonstrates a lightweight research paper recommendation
-pipeline using TF-IDF and K-Nearest Neighbors. By combining a paper's
-title and abstract, representing the text numerically, and retrieving
-the nearest vectors, the system can suggest papers with similar textual
-content. It provides a straightforward baseline that can be extended
-with better relevance data, systematic evaluation, and a user-facing
-interface.
-
+- `app.py` — Streamlit interface and recommendation queries
+- `styles.css` — interface styling
+- `train.py` — dataset preparation and model artifact generation
+- `Recommender-System.ipynb` — exploratory notebook
+- `requirements.txt` — Python dependencies
