@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 /* ==========================================================================
    SWISS / INTERNATIONAL TYPOGRAPHIC (TECHNICAL-BRUTALIST MONOSPACE) THEME
@@ -731,4 +732,287 @@ hr {
     align-items: flex-start;
     gap: var(--space-1);
   }
+}
+
+/* --------------------------------------------------------------------------
+   SWISS EDITORIAL OVERRIDES
+   Print-inspired hierarchy, open paper surfaces, and quieter controls.
+   -------------------------------------------------------------------------- */
+:root {
+  --bg-primary: #f6f5f1;
+  --bg-secondary: #eeede8;
+  --ink-primary: #171916;
+  --accent-red: #d6372e;
+  --muted-text: #62655f;
+  --border-hairline: #b9bbb4;
+  --font-mono: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+
+html, body, [class*="css"], .stApp {
+  font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif !important;
+  letter-spacing: -0.01em;
+}
+
+.stMainBlockContainer, .block-container, div[data-testid="stMainBlockContainer"] {
+  max-width: 1440px !important;
+  padding: 1.2rem clamp(1.25rem, 5vw, 5rem) 6rem !important;
+}
+
+.swiss-top-nav {
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  padding: 1.1rem 0 1.25rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid var(--ink-primary);
+}
+
+.masthead-lockup {
+  width: 100%;
+  min-width: 0;
+}
+
+.swiss-top-nav .brand-wordmark {
+  font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif !important;
+  font-size: clamp(1.8rem, 4.2vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.project-deck {
+  margin: .75rem 0 clamp(2.2rem, 4vw, 3.5rem) !important;
+  color: var(--muted-text);
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: clamp(.85rem, 1.25vw, 1rem);
+  line-height: 1.45;
+  letter-spacing: .005em;
+  text-align: center;
+}
+
+.swiss-eyebrow, .selected-eyebrow, div[data-testid="stTextInput"] label,
+div[data-testid="stSelectbox"] label, div[data-testid="stTextArea"] label {
+  font-family: 'DM Sans', Arial, sans-serif !important;
+  font-size: .68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: .13em !important;
+  color: var(--accent-red) !important;
+}
+
+.swiss-section-h2 {
+  font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif !important;
+  font-size: clamp(2rem, 4vw, 3.6rem) !important;
+  line-height: .98 !important;
+  letter-spacing: -.065em !important;
+  font-weight: 600 !important;
+  margin: .55rem 0 .75rem !important;
+}
+
+.swiss-section-helper {
+  max-width: 46rem;
+  font-family: 'DM Sans', Arial, sans-serif !important;
+  color: var(--muted-text) !important;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+}
+
+[data-testid="stTabs"] [data-baseweb="tab-list"] {
+  gap: 2rem !important;
+  border-bottom: 1px solid var(--border-hairline) !important;
+}
+
+[data-testid="stTabs"] button[role="tab"] {
+  font-family: 'DM Sans', Arial, sans-serif !important;
+  font-size: .86rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  padding: .8rem 0 !important;
+}
+
+[data-testid="stTabs"] button[role="tab"] [data-testid="stMarkdownContainer"] p {
+  text-transform: none !important;
+}
+
+div[data-testid="stTextInput"] input, div[data-testid="stTextArea"] textarea {
+  background: #fbfaf7 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: 'DM Sans', Arial, sans-serif !important;
+  font-size: .96rem !important;
+}
+
+/* Draw field borders on BaseWeb's outer control so the full edge stays visible. */
+div[data-testid="stTextInput"] div[data-baseweb="input"],
+div[data-testid="stTextArea"] div[data-baseweb="textarea"] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  border: 1px solid #aeb0a9 !important;
+  border-radius: 3px !important;
+  background: #fbfaf7 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+div[data-testid="stTextInput"] div[data-baseweb="input"] input {
+  box-sizing: border-box !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  border: 0 !important;
+  padding-top: .65rem !important;
+  padding-bottom: .65rem !important;
+}
+
+div[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within,
+div[data-testid="stTextArea"] div[data-baseweb="textarea"]:focus-within {
+  border-color: var(--accent-red) !important;
+  box-shadow: 0 0 0 1px var(--accent-red) !important;
+}
+
+/* Preserve an interactive, fully bordered metric selector. */
+[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  border: 1px solid #aeb0a9 !important;
+  border-radius: 3px !important;
+  background: #fbfaf7 !important;
+  color: var(--ink-primary) !important;
+  box-shadow: none !important;
+  font-family: 'DM Sans', Arial, sans-serif !important;
+  font-size: .96rem !important;
+  cursor: default !important;
+  pointer-events: auto !important;
+}
+
+[data-testid="stSelectbox"] *,
+div[data-baseweb="popover"] li[role="option"] {
+  cursor: pointer !important;
+}
+
+[data-testid="stSelectbox"] input[role="combobox"],
+[data-testid="stSelectbox"] input {
+  caret-color: transparent !important;
+}
+
+[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within {
+  border-color: var(--accent-red) !important;
+  box-shadow: 0 0 0 1px var(--accent-red) !important;
+}
+
+[data-baseweb="popover"] {
+  z-index: 1000000 !important;
+}
+
+[data-testid="stSidebar"], [data-testid="stSidebar"] > div:first-child {
+  overflow: visible !important;
+}
+
+div[data-testid="stTextInput"] input:focus, div[data-testid="stTextArea"] textarea:focus,
+[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.swiss-selected-card {
+  box-sizing: border-box !important;
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+  background: #fbfaf7 !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-left: 3px solid var(--accent-red) !important;
+  padding: clamp(1.25rem, 3vw, 2.25rem) !important;
+}
+
+.selected-title {
+  font-family: 'Space Grotesk', Arial, sans-serif !important;
+  font-size: clamp(1.4rem, 2.4vw, 2.3rem) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.045em !important;
+}
+
+.selected-meta-line, .selected-authors-line {
+  font-family: 'DM Sans', Arial, sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.stButton > button, [data-testid="stSidebar"] .stButton > button {
+  border-radius: 2px !important;
+  background: var(--ink-primary) !important;
+  color: #fff !important;
+  border: 1px solid var(--ink-primary) !important;
+  font-family: 'DM Sans', Arial, sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em !important;
+  padding: .75rem 1rem !important;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.stButton > button:hover, [data-testid="stSidebar"] .stButton > button:hover {
+  background: var(--accent-red) !important;
+  border-color: var(--accent-red) !important;
+  color: #fff !important;
+}
+
+[data-testid="stExpander"] {
+  box-sizing: border-box !important;
+  width: 100%;
+  min-width: 0;
+  overflow: visible !important;
+  border-color: var(--border-hairline) !important;
+  border-radius: 2px !important;
+  background: #fbfaf7 !important;
+}
+
+[data-testid="stExpander"] summary {
+  font-family: 'DM Sans', Arial, sans-serif !important;
+  font-size: .94rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -.015em !important;
+  text-transform: none !important;
+}
+
+[data-testid="stExpander"] div[data-testid="stExpanderDetails"] {
+  box-sizing: border-box !important;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: #f1f0eb !important;
+  font-family: 'DM Sans', Arial, sans-serif !important;
+}
+
+/* Keep Streamlit's card-like wrappers from cropping their own 1px borders. */
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stAlert"],
+[data-testid="stForm"] {
+  box-sizing: border-box !important;
+  max-width: 100%;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+  overflow: visible !important;
+}
+
+[data-testid="stSidebar"] {
+  background: #eeede8 !important;
+  border-right: 1px solid var(--border-hairline) !important;
+}
+
+[data-testid="stSidebar"] h3 {
+  font-family: 'Space Grotesk', Arial, sans-serif !important;
+  font-size: 1.15rem !important;
+  letter-spacing: -.035em !important;
+}
+
+@media (max-width: 700px) {
+  .stMainBlockContainer, .block-container, div[data-testid="stMainBlockContainer"] {
+    padding-left: 1.1rem !important;
+    padding-right: 1.1rem !important;
+  }
+  [data-testid="stTabs"] [data-baseweb="tab-list"] { gap: 1rem !important; }
+  .swiss-top-nav .brand-wordmark { font-size: clamp(1.5rem, 7vw, 2.2rem); }
+  .project-deck { max-width: 26rem; margin-left: auto !important; margin-right: auto !important; }
 }

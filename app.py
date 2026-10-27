@@ -76,9 +76,15 @@ def format_authors(raw_authors):
 st.markdown(
     """
     <div class="swiss-top-nav">
-        <div class="brand-wordmark">RESEARCH-RECOMMEND<span class="dot">.</span></div>
+        <div class="masthead-lockup">
+            <div class="brand-wordmark">RESEARCH-RECOMMEND<span class="dot">.</span></div>
+        </div>
     </div>
     """,
+    unsafe_allow_html=True
+)
+st.markdown(
+    '<p class="project-deck">Find the papers that move your research forward.</p>',
     unsafe_allow_html=True
 )
 
@@ -117,11 +123,11 @@ with st.sidebar:
 # --------------------------------------------------------------------------
 # TABBED WORKSPACE MODES
 # --------------------------------------------------------------------------
-tab1, tab2 = st.tabs(["01 // Search & Select Paper", "02 // Query Custom Topic / Abstract"])
+tab1, tab2 = st.tabs(["Search & Select Paper", "Query Custom Topic / Abstract"])
 
 with tab1:
     # --- UNIFIED SEARCH & SELECTION (ONE COMPACT BLOCK) ---
-    st.markdown('<span class="swiss-eyebrow">STEP 01 // FIND & SELECT PAPER</span>', unsafe_allow_html=True)
+    st.markdown('<span class="swiss-eyebrow">FIND & SELECT PAPER</span>', unsafe_allow_html=True)
     st.markdown('<h2 class="swiss-section-h2">Find a paper</h2>', unsafe_allow_html=True)
     st.markdown('<p class="swiss-section-helper">Search using keywords and select a target paper to discover similar research.</p>', unsafe_allow_html=True)
     
@@ -226,7 +232,7 @@ with tab1:
         with st.expander("VIEW ABSTRACT TEXT"):
             st.write(target_paper["abstract"])
 
-        st.markdown('<span class="swiss-eyebrow">STEP 02 // FIND SIMILAR PAPERS</span>', unsafe_allow_html=True)
+        st.markdown('<span class="swiss-eyebrow">FIND SIMILAR PAPERS</span>', unsafe_allow_html=True)
         # Action button to trigger recommendations
         if st.button("RECOMMEND SIMILAR PAPERS ↗", key="rec_btn_1"):
             with st.spinner("Finding nearest papers across vector index..."):
@@ -250,8 +256,8 @@ with tab1:
                     unsafe_allow_html=True
                 )
 
-                st.markdown(f'<span class="swiss-eyebrow">SIMILARITY RESULTS // TOP {k} RECOMMENDATIONS</span>', unsafe_allow_html=True)
-                for rank, idx in enumerate(recommended_indices, start=1):
+                st.markdown(f'<span class="swiss-eyebrow">SIMILARITY RESULTS · TOP {k} RECOMMENDATIONS</span>', unsafe_allow_html=True)
+                for idx in recommended_indices:
                     rec = df.iloc[idx]
                     dist = distances[idx]
                     score = (1 - dist) if metric == "cosine" else (1 / (1 + dist))
@@ -260,7 +266,7 @@ with tab1:
                     rec_year = str(rec.get('year', 'N/A')) if pd.notna(rec.get('year')) else 'N/A'
                     rec_cit = f"{rec.get('n_citation', 0):,}"
                     
-                    with st.expander(f"{rank:02d}. {rec['title']} // SCORE: {score:.4f}"):
+                    with st.expander(f"{rec['title']} · Similarity: {score:.4f}"):
                         st.markdown(f"**Venue:** `{rec_venue}` · **Year:** `{rec_year}` · **Citations:** `{rec_cit}`")
                         st.markdown(f"**Authors:** {rec_authors}")
                         st.write(rec["abstract"])
@@ -305,7 +311,7 @@ with tab2:
                 )
                 
                 st.markdown(f'<span class="swiss-eyebrow">TOP {k} CLOSEST PUBLICATIONS FOUND</span>', unsafe_allow_html=True)
-                for rank, idx in enumerate(recommended_indices, start=1):
+                for idx in recommended_indices:
                     rec = df.iloc[idx]
                     dist = distances[idx]
                     score = (1 - dist) if metric == "cosine" else (1 / (1 + dist))
@@ -314,7 +320,7 @@ with tab2:
                     rec_year = str(rec.get('year', 'N/A')) if pd.notna(rec.get('year')) else 'N/A'
                     rec_cit = f"{rec.get('n_citation', 0):,}"
                     
-                    with st.expander(f"{rank:02d}. {rec['title']} // SCORE: {score:.4f}"):
+                    with st.expander(f"{rec['title']} · Similarity: {score:.4f}"):
                         st.markdown(f"**Venue:** `{rec_venue}` · **Year:** `{rec_year}` · **Citations:** `{rec_cit}`")
                         st.markdown(f"**Authors:** {rec_authors}")
                         st.write(rec["abstract"])
